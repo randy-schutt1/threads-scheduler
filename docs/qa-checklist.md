@@ -4,27 +4,28 @@
 
 - [x] App builds cleanly (`next build`, verified 2026-08-04).
 - [x] `/login`, `/` (redirects when unauthenticated), `/api/health` all respond correctly against a placeholder `.env`.
-- [ ] README launch instructions verified against a real Supabase project + real Threads app credentials (pending owner setup — see README).
+- [x] Verified against the owner's real Supabase project (2026-08-13): 4 migrations applied, `/api/health` reports `database: "connected"`. Threads app credentials still pending.
 
 ## Navigation
 
 - [x] Compose / History / Settings / Log out links present in nav.
-- [ ] All links manually clicked through with a real session (pending real Supabase creds).
+- [x] All links manually clicked through with a real session and a real Supabase-backed DB (2026-08-13).
 
 ## UI
 
-- [ ] Desktop layout checked visually.
+- [x] Desktop layout checked visually (2026-08-13).
 - [ ] Mobile layout checked visually (resize to 375px width).
-- [x] Empty states present (queue, drafts, history).
+- [x] Empty states present (queue, drafts, history) — confirmed rendering correctly with real DB.
 - [x] Error state present (failed publish shows `error_message`; login shows "Incorrect passphrase").
 - [x] Loading state: N/A — pages are server-rendered, no client loading spinners in MVP.
+- [x] **Bug found & fixed 2026-08-13**: `globals.css` had a leftover create-next-app dark-mode media query in an unlayered CSS rule, which silently overrode the light-theme Tailwind classes on `<body>` whenever the OS was in dark mode (unlayered CSS beats Tailwind's layered utilities in the cascade). Removed; app now renders light theme correctly regardless of OS setting.
 
 ## Functionality
 
-- [ ] Compose → Save draft → appears under Drafts.
+- [x] Compose → Save draft → appears under Drafts (verified 2026-08-13 against real DB).
 - [ ] Compose → Schedule → appears under Queued with correct time.
 - [ ] Edit a queued post → change persists.
-- [ ] Delete a post → disappears from list.
+- [x] Delete a post → disappears from list (verified 2026-08-13).
 - [ ] `/api/cron/publish` with correct `CRON_SECRET` actually publishes a due post to a real Threads account.
 - [ ] Failed publish (e.g. expired token) lands in `failed` with a readable `error_message`, not silently dropped.
 - [ ] Token refresh fires within 7 days of `token_expires_at` (verified 2026-08-04: `maybeRefreshToken()` logic present in `/api/cron/publish`; not yet observed against a real 60-day token).

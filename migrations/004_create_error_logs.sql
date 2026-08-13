@@ -10,3 +10,5 @@ CREATE TABLE IF NOT EXISTS error_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_error_logs_created ON error_logs(created_at DESC);
+
+ALTER TABLE error_logs ENABLE ROW LEVEL SECURITY;
